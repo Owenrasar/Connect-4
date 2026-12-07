@@ -1,0 +1,19 @@
+--Agent 1 Metrics--
+Agent: MonteCarlo
+Win%: 52.00%
+Tie%: 6.00%
+Loss%: 42.00%
+Avg runtime under this agent (per move): 0.08926s
+Avg turns to win: 32.12
+Avg turns to lose: 34.38
+
+========================================
+
+--Agent 2 Metrics--
+Agent: Minimax
+Win%: 42.00%
+Tie%: 6.00%
+Loss%: 52.00%
+Avg runtime under this agent (per move): 0.05779s
+Avg turns to win: 34.38
+Avg turns to lose: 32.12

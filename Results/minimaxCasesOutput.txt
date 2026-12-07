@@ -1,0 +1,37 @@
+============================================================
+CASE 1: Supported Scenario (Tactical Block)
+============================================================
+Initial Board:
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| X X * * * * * |
+| O O O * * * * |
+  0 1 2 3 4 5 6
+
+Selected Move: Column 3
+Outcome: SUCCESS (Blocked Threat)
+Metrics: Nodes=887, Cutoffs=150, Time=0.1163s
+
+============================================================
+CASE 2: Boundary Scenario (Tight Time Budget Cutoff)
+============================================================
+Selected Move: Column 3
+Outcome: SUCCESS (Gracefully returned best move under strict time budget)
+Metrics: Nodes=76, Cutoffs=3, Time=0.0055s
+
+============================================================
+CASE 3: Unsupported/Failure Scenario (Terminal Board Input)
+============================================================
+Caught Expected Error: Minimax cannot play on an already terminal board state ('winX').
+Outcome: SUCCESS (Explicitly rejected unsupported terminal board input)
+
+============================================================
+SUMMARY TABLE
+============================================================
+Case ID                | Scenario Type          | Status               | Met?  | Numerical Metrics
+------------------------------------------------------------------------------------------
+Case 1 (Supported)     | Tactical Block         | Success              | Yes   | 887 nodes, 150 cutoffs, 0.1163s
+Case 2 (Boundary)      | Time Budget Stress     | Success (Time Cutoff) | Yes   | 76 nodes, 3 cutoffs, 0.0055s
+Case 3 (Unsupported)   | Already Terminal Board | Exception Handled    | Yes   | 0 nodes, Error Raised

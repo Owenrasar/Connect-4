@@ -1,0 +1,19 @@
+--Agent 1 Metrics--
+Agent: MonteCarlo
+Win%: 100.00%
+Tie%: 0.00%
+Loss%: 0.00%
+Avg runtime under this agent (per move): 0.11066s
+Avg turns to win: 17.30
+Avg turns to lose: 0.00
+
+========================================
+
+--Agent 2 Metrics--
+Agent: GreedyS
+Win%: 0.00%
+Tie%: 0.00%
+Loss%: 100.00%
+Avg runtime under this agent (per move): 0.00010s
+Avg turns to win: 0.00
+Avg turns to lose: 17.30

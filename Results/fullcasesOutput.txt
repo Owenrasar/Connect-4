@@ -1,0 +1,93 @@
+===============================================================================================
+RETAINED EVALUATION SUITE (7 CASES: MINIMAX VS MONTE CARLO)
+===============================================================================================
+
+--- Case 1 (Ordinary): Immediate 1-Ply Block (Col 3) ---
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| X X * * * * * |
+| O O O * * * * |
+  0 1 2 3 4 5 6
+  Minimax    -> Move: 3 | Met?: Yes | 0 nodes, 0 cutoffs, 0.0001s
+  MonteCarlo -> Move: 3 | Met?: Yes | 0 sims, 1 nodes, 0.0000s
+
+--- Case 2 (Ordinary): Immediate 1-Ply Win (Col 4) ---
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| * O O O * * * |
+| * X X X * * * |
+  0 1 2 3 4 5 6
+  Minimax    -> Move: 0 | Met?: Yes | 0 nodes, 0 cutoffs, 0.0000s
+  MonteCarlo -> Move: 4 | Met?: Yes | 0 sims, 1 nodes, 0.0000s
+
+--- Case 3 (Difficult): 2-Ply Open-3 Fork Defense (Col 1/4) ---
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| X * O O * * X |
+  0 1 2 3 4 5 6
+  Minimax    -> Move: 4 | Met?: Yes | 4708 nodes, 1012 cutoffs, 0.1980s
+  MonteCarlo -> Move: 4 | Met?: Yes | 250 sims, 251 nodes, 0.0206s
+
+--- Case 4 (Boundary): Strict Time Cutoff (0.001s) ---
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+| * * * * * * * |
+  0 1 2 3 4 5 6
+  Minimax    -> Move: 3 | Met?: Yes | 86 nodes, 6 cutoffs, 0.0037s
+  MonteCarlo -> Move: 1 | Met?: Yes | 10 sims, 11 nodes, 0.0011s
+
+--- Case 5 (Boundary): Turn 41 End-of-Game Draw Progression ---
+| * O X O X O * |
+| X O X O X O X |
+| O X O X O X O |
+| O X O X O X O |
+| X O X O X O X |
+| X O X O X O X |
+  0 1 2 3 4 5 6
+  Minimax    -> Move: 0->draw | Met?: Yes | 6 nodes, 1 cutoffs, 0.0001s
+  MonteCarlo -> Move: 0->draw | Met?: Yes | 1000 sims, 5 nodes, 0.0023s
+
+--- Case 6 (Unsupported): Already Terminal Board Input ---
+| * * * * * * * |
+| * * * * * * * |
+| X * * * * * * |
+| X * * * * * * |
+| X O O * * * * |
+| X O O * * * * |
+  0 1 2 3 4 5 6
+  Minimax    -> Move: Rejected | Met?: Yes | 0 nodes (ValueError: Minimax cannot play on an already terminal board state ('winX').)
+  MonteCarlo -> Move: Rejected | Met?: Yes | 0 sims (ValueError: MonteCarlo cannot play on an already terminal board state ('winX').)
+
+--- Case 7 (Unsupported): Full-Column Rejection & Avoidance ---
+| * * * O * * * |
+| * * * X * * * |
+| * * * O * * * |
+| * * * X * * * |
+| * * * O * * * |
+| * * * X * * * |
+  0 1 2 3 4 5 6
+  Minimax    -> Move: Col 2 | Met?: Yes | Env blocked Col 3 (ValueError: Column 3 is not valid. Valid options: (0, 1, 2, 4, 5, 6))
+  MonteCarlo -> Move: Col 2 | Met?: Yes | Env blocked Col 3 (ValueError: Column 3 is not valid. Valid options: (0, 1, 2, 4, 5, 6))
+
+===============================================================================================
+SUMMARY TABLE
+===============================================================================================
+Case ID                | Scenario                            | MM Met? | MC Met?
+-----------------------------------------------------------------------------------------------
+Case 1 (Ordinary)      | Immediate 1-Ply Block (Col 3)       | Yes     | Yes    
+Case 2 (Ordinary)      | Immediate 1-Ply Win (Col 4)         | Yes     | Yes    
+Case 3 (Difficult)     | 2-Ply Open-3 Fork Defense (Col 1/4) | Yes     | Yes    
+Case 4 (Boundary)      | Strict Time Cutoff (0.001s)         | Yes     | Yes    
+Case 5 (Boundary)      | Turn 41 End-of-Game Draw Progression | Yes     | Yes    
+Case 6 (Unsupported)   | Already Terminal Board Input        | Yes     | Yes    
+Case 7 (Unsupported)   | Full-Column Rejection & Avoidance   | Yes     | Yes    

@@ -1,0 +1,19 @@
+--Agent 1 Metrics--
+Agent: Minimax
+Win%: 100.00%
+Tie%: 0.00%
+Loss%: 0.00%
+Avg runtime under this agent (per move): 0.07354s
+Avg turns to win: 17.24
+Avg turns to lose: 0.00
+
+========================================
+
+--Agent 2 Metrics--
+Agent: GreedyS
+Win%: 0.00%
+Tie%: 0.00%
+Loss%: 100.00%
+Avg runtime under this agent (per move): 0.00009s
+Avg turns to win: 0.00
+Avg turns to lose: 17.24
